@@ -1,0 +1,91 @@
+[
+  {
+    "filename": "public/images/hero/marketplace-hero.webp",
+    "photoId": "_2AlIm-F6pw",
+    "sourceUrl": "https://unsplash.com/photos/electrician-installing-wiring-with-yellow-hardhat-_2AlIm-F6pw",
+    "creator": "Emmanuel Ikwuegbu",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Marketplace hero",
+    "width": 1500,
+    "height": 1250,
+    "quality": 84
+  },
+  {
+    "filename": "public/images/categories/automotive.webp",
+    "photoId": "8t6tk7LYLrE",
+    "sourceUrl": "https://unsplash.com/photos/mechanics-working-in-automotive-repair-workshop-8t6tk7LYLrE",
+    "creator": "Mehmet Talha Onuk",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Automotive category card",
+    "width": 1000,
+    "height": 720,
+    "quality": 82
+  },
+  {
+    "filename": "public/images/categories/home-maintenance.webp",
+    "photoId": "PkHf7BUWbtk",
+    "sourceUrl": "https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk",
+    "creator": "Toolmash Expo",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Home and maintenance category card",
+    "width": 1000,
+    "height": 720,
+    "quality": 82
+  },
+  {
+    "filename": "public/images/categories/professional-services.webp",
+    "photoId": "3tCLyPBSQ5k",
+    "sourceUrl": "https://unsplash.com/photos/business-meeting-with-people-around-a-conference-table-3tCLyPBSQ5k",
+    "creator": "Beatriz Cattel",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Professional services category card",
+    "width": 1000,
+    "height": 720,
+    "quality": 82
+  },
+  {
+    "filename": "public/images/categories/equipment-rental.webp",
+    "photoId": "Ky_VrUeMApE",
+    "sourceUrl": "https://unsplash.com/photos/an-excavator-scoops-dirt-at-a-construction-site-Ky_VrUeMApE",
+    "creator": "John Kakuk",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Equipment rentals category card",
+    "width": 1000,
+    "height": 720,
+    "quality": 82
+  },
+  {
+    "filename": "public/images/categories/business-support.webp",
+    "photoId": "FVwy7PBiSUo",
+    "sourceUrl": "https://unsplash.com/photos/desk-with-calculator-charts-and-binders-FVwy7PBiSUo",
+    "creator": "Cht Gsml (@karepesinde)",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Business support category card",
+    "width": 1000,
+    "height": 720,
+    "quality": 82
+  },
+  {
+    "filename": "public/images/categories/property-services.webp",
+    "photoId": "BKBRtbcjlxI",
+    "sourceUrl": "https://unsplash.com/photos/two-men-mowing-and-trimming-a-residential-lawn-BKBRtbcjlxI",
+    "creator": "Kenny Perez",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Property services category card",
+    "width": 1000,
+    "height": 720,
+    "quality": 82
+  },
+  {
+    "filename": "public/images/providers/provider-profile.webp",
+    "photoId": "1l6UeCc9P9o",
+    "sourceUrl": "https://unsplash.com/photos/a-young-professional-woman-smiling-against-a-white-background-1l6UeCc9P9o",
+    "creator": "Joecalih",
+    "license": "Unsplash License; listed as free to use on the source page",
+    "usage": "Future synthetic provider profile illustration; not presented as a real ServeHub provider",
+    "width": 700,
+    "height": 900,
+    "quality": 84,
+    "crop": "faces"
+  }
+]
