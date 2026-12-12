@@ -1,6 +1,6 @@
 # Client Readiness Report — Interim
 
-**Review date:** 11 December 2026  
+**Review date:** 12 December 2026  
 **Status:** Product and engineering review in progress; browser/mobile QA and deployment readiness are not complete.
 
 This report records what has been verified from source, automated checks, HTTP responses, and a limited headless Chromium inspection. It is intentionally interim: no manual keyboard/touch session, screen reader, or Lighthouse run was completed, so full accessibility and cross-role acceptance is still outstanding.
@@ -22,6 +22,7 @@ This report records what has been verified from source, automated checks, HTTP r
 - Added a simulated `/signup` flow with customer/provider choice, email-style fields, fake Google and Apple account choosers, and explicit demo disclosures. No password or OAuth credential is stored.
 - Added `/welcome`, a post-signup next-steps checklist tailored to the chosen role, with an account summary and direct links into the recommended workspace screens.
 - Linked signup from the landing hero, header CTA, demo entry, and demo guide. New signups reset the role tour, and the floating public tour is hidden on `/signup` and `/welcome` so it does not cover the forms.
+- Completed a responsive hardening pass across the public site and all three workspaces. Provider service actions now wrap below the listing summary, fee settings stack at tablet widths, admin category rows use a two-column mobile layout, the listing editor and profile summaries reflow fluidly, chart axes fit currency labels, mobile form controls are 16px to avoid iOS input zoom, the landing search wraps at 480px, and category cards derive their height from the grid track instead of a fixed minimum that caused overlap.
 
 ## Capabilities demonstrated
 
@@ -43,7 +44,9 @@ All records and financial actions remain synthetic and browser-local.
 - **Headless tour check:** At a 390px CSS viewport, the customer tour highlighted discovery, advanced to the service-detail step across navigation, highlighted the booking form, and could be minimized. The welcome step highlighted the customer overview, the destination link moved to discovery, and expand/collapse restored the full card. The mobile workspace exposed its role-exit control. Tested pages reported no horizontal document overflow.
 - **Headless guide check:** `/guide` rendered at 1440px and 390px without horizontal overflow. The reset control restored the sample dataset and confirmed it with a status message. Route links target the correct workspace screens.
 - **Readability check:** Computed styles confirm 13–16px body copy on public pages and 13px supporting text in workspaces; the previous 7–9px labels were raised to 10–13px.
-- **Airbnb-style visual pass:** White canvas, coral gradients, pill search bars, category filter chips, and image-first cards render correctly. Responsive checks at 1440px, 900px, 390px, and 320px found no horizontal overflow; the hero stacks at 900px and below, the search bar wraps into two rows below 380px, and the explore form reflows at mobile widths.
+- **Airbnb-style visual pass:** White canvas, coral gradients, pill search bars, category filter chips, and image-first cards render correctly. Responsive checks at 1440px, 900px, 390px, and 320px found no horizontal overflow; the hero stacks at 900px and below, the search bar wraps into two rows at 480px and below, and the explore form reflows at mobile widths.
+- **Full responsive audit:** All 32 audited routes were loaded at 320, 360, 390, 480, 640, 700, 768, 901, 1024, and 1440 CSS pixels. Across 320 page loads, horizontal document overflow was zero. Screenshot review confirmed the provider service rows, fee settings, admin categories, listing editor, profile summaries, mobile forms, landing search, category cards, and dashboard charts all reflow without clipping or overlap.
+- **Responsive fixes:** Provider service action controls are no longer clipped, the fee settings form and preview stack at 900px and below, admin category badges/buttons move below the copy on narrow screens, the listing editor uses an auto-fitting grid, profile summary cards stack on phones, dashboard revenue labels fit their axis, search and form controls compute to 16px on phones to prevent iOS zoom, and category cards fill their grid tracks at every width.
 - **Headless signup check:** At 1440px, the customer form accepted name, email, city, password, and consent, then wrote a password-free profile plus session identity, reset the tour, and reached `/welcome`. The welcome CTA opened `/customer/dashboard` with the tour visible and the entered display name in the topbar. The provider path selected the service-provider role, opened the simulated Google chooser, and produced a provider welcome with a synthetic business name. At 390px and 320px, `/signup` and `/welcome` had no horizontal overflow, inputs computed to 16px, and the no-session `/welcome` visit redirected to `/signup`. The first mobile pass exposed the floating public tour covering the signup form and welcome steps; it is now suppressed on those routes and the landing → signup → welcome → workspace path was rechecked.
 - **Styling issue found and corrected:** The already-running production server had not been restarted after a build, so it emitted an obsolete CSS asset URL that returned HTTP 500. Restarting `next start` against the latest build fixed the stylesheet; the current emitted stylesheet returns HTTP 200 and screenshots render the design system again.
 
@@ -54,7 +57,7 @@ These are not browser end-to-end tests. Manual UI interaction and cross-role ses
 - `npm run lint` — passed for maintained source, Next config, scripts, and ESLint config.
 - `npm run typecheck` — passed.
 - `npm test` — 41 tests passed, 0 failed (includes tour progress persistence and simulated signup validation/mapping coverage).
-- `npm run build` — passed on Next.js 16.5.1; 31 routes generated successfully.
+- `npm run build` — passed on Next.js 16.5.1; 32 routes generated successfully.
 - HTTP smoke checks — representative public and workspace routes returned 200.
 
 ## Performance and accessibility findings

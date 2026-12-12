@@ -102,7 +102,7 @@ export function OverviewDashboard({ role }: { role: UserRole }) {
             <CardHeader><CardTitle>Booking activity</CardTitle></CardHeader>
             <CardContent><div className="chart-wrap">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={makeBookingChart(dataset)} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+                <BarChart data={makeBookingChart(dataset)} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                   <CartesianGrid vertical={false} stroke="#ebebeb" />
                   <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: "#717171", fontSize: 11 }} />
                   <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#717171", fontSize: 11 }} />
@@ -116,11 +116,11 @@ export function OverviewDashboard({ role }: { role: UserRole }) {
             <CardHeader><CardTitle>Platform fee revenue</CardTitle></CardHeader>
             <CardContent><div className="chart-wrap">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={makeRevenueChart(dataset)} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
+                <AreaChart data={makeRevenueChart(dataset)} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                   <defs><linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e00b41" stopOpacity={0.24} /><stop offset="100%" stopColor="#e00b41" stopOpacity={0.02} /></linearGradient></defs>
                   <CartesianGrid vertical={false} stroke="#ebebeb" />
                   <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: "#717171", fontSize: 11 }} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fill: "#717171", fontSize: 11 }} tickFormatter={(value: number) => formatMoney(value, "NGN")} />
+                  <YAxis width={72} axisLine={false} tickLine={false} tick={{ fill: "#717171", fontSize: 11 }} tickFormatter={(value: number) => formatMoney(value, "NGN")} />
                   <Tooltip formatter={(value) => formatMoney(Number(value), "NGN")} />
                   <Area type="monotone" dataKey="revenue" stroke="#ff385c" strokeWidth={2} fill="url(#revenueFill)" isAnimationActive={!reduceMotion} />
                 </AreaChart>
