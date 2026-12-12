@@ -23,3 +23,4 @@
 - Added `/welcome`, a post-signup next-steps checklist tailored to the chosen role, with recommendations, account summary, tour restart, and links into the relevant workspace screens.
 - Linked signup from the landing hero, header, demo entry, and demo guide; signup resets the role tour so new users see the welcome step, and the public tour bar is hidden on `/signup` and `/welcome` to avoid overlapping the forms.
 - Added validation, role-mapping, social-profile, and seeded-account tests for the simulated signup flow; checks now pass with 41 tests.
+- Fixed the blank first paint on slow connections: reveal content now renders visible in the server HTML, with a reduced-motion-aware CSS entrance animation for the hero instead of a JS-gated initial opacity.

@@ -50,6 +50,12 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .nav-cta:hover { color: white; background: var(--brand-gradient); transform: translateY(-1px); }
 
 .hero { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 48px; min-height: 580px; padding-top: 40px; padding-bottom: 50px; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-copy, .hero-visual { animation: rise-in 620ms cubic-bezier(.22, 1, .36, 1) both; }
+.hero-visual { animation-delay: 120ms; }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 10px; }
 .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--green); font-size: 13px; font-weight: 650; letter-spacing: 1.25px; text-transform: uppercase; }
 .eyebrow > span { width: 7px; height: 7px; background: #ff385c; border-radius: 50%; }
