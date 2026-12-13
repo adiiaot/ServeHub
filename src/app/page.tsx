@@ -83,18 +83,18 @@ export default function Home() {
       </section>
 
       <section className="category-section shell" id="categories" aria-labelledby="category-title">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal="true">
           <div>
             <p className="eyebrow muted-eyebrow">A world of services</p>
             <h2 id="category-title">Start with what you need.</h2>
           </div>
           <span className="category-note">Sample service areas · configurable by design</span>
         </div>
-        <Reveal delay={0.08}><CategoryShowcase /></Reveal>
+        <CategoryShowcase />
       </section>
 
       <section className="provider-section shell" id="providers" aria-labelledby="providers-title">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal="true">
           <div>
             <p className="eyebrow muted-eyebrow">A marketplace for people and services</p>
             <h2 id="providers-title">Meet the service teams.</h2>
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       <section className="intro-band" id="how-it-works">
-        <div className="shell intro-inner">
+        <div className="shell intro-inner" data-reveal="true">
           <span className="intro-mark"><ArrowDown size={18} /></span>
           <p>From the everyday to the once-in-a-while, ServeHub makes it easier to find the people and services that help your plans take shape.</p>
           <span className="intro-signature">Less searching. More doing.</span>
@@ -113,29 +113,29 @@ export default function Home() {
       </section>
 
       <section className="capability-section shell" id="capabilities" aria-labelledby="capability-title">
-        <div className="capability-heading">
+        <div className="capability-heading" data-reveal="true">
           <div>
             <p className="eyebrow muted-eyebrow">A connected marketplace model</p>
             <h2 id="capability-title">One platform. Three clear perspectives.</h2>
           </div>
           <p>See how discovery, service delivery, and marketplace operations connect—without hiding the business rules behind the interface.</p>
         </div>
-        <div className="capability-grid">
-          <article className="capability-card">
+        <div className="capability-grid" data-reveal-stagger="true">
+          <article className="capability-card" data-reveal="true">
             <span className="capability-icon"><UsersRound size={19} /></span>
             <p className="capability-index">01 / CUSTOMER</p>
             <h3>Find work that fits.</h3>
             <p>Search sample services, compare provider profiles, request a date, and follow a booking through a simulated checkout.</p>
             <Link href="/demo#customer-demo">Explore customer view <ArrowRight size={14} /></Link>
           </article>
-          <article className="capability-card">
+          <article className="capability-card" data-reveal="true">
             <span className="capability-icon"><BriefcaseBusiness size={19} /></span>
             <p className="capability-index">02 / PROVIDER</p>
             <h3>Manage the service journey.</h3>
             <p>Maintain listings and availability, respond to requests, update service progress, and inspect earnings from demo transactions.</p>
             <Link href="/demo#provider-demo">Explore provider view <ArrowRight size={14} /></Link>
           </article>
-          <article className="capability-card">
+          <article className="capability-card" data-reveal="true">
             <span className="capability-icon"><ChartNoAxesCombined size={19} /></span>
             <p className="capability-index">03 / ADMINISTRATION</p>
             <h3>See and shape operations.</h3>
@@ -143,20 +143,20 @@ export default function Home() {
             <Link href="/demo#admin-demo">Explore admin view <ArrowRight size={14} /></Link>
           </article>
         </div>
-        <div className="capability-economics">
+        <div className="capability-economics" data-reveal="true">
           <span className="capability-icon"><CircleDollarSign size={19} /></span>
           <div><strong>Business rules stay visible.</strong><p>Administrators can preview a customer-paid fee or provider-deducted commission. Each simulated transaction keeps the fee settings used at checkout.</p></div>
           <Link className="text-link" href="/demo#admin-demo">View fee controls <ArrowRight size={14} /></Link>
         </div>
-        <p className="capability-disclaimer"><ShieldCheck size={14} /> Demonstration only: accounts, reviews, provider review states, and transactions are synthetic and stored in this browser. No real identity checks or payments are processed.</p>
+        <p className="capability-disclaimer" data-reveal="true"><ShieldCheck size={14} /> Demonstration only: accounts, reviews, provider review states, and transactions are synthetic and stored in this browser. No real identity checks or payments are processed.</p>
       </section>
 
       <section className="trust-section shell" id="trust">
-        <div className="trust-copy">
+        <div className="trust-copy" data-reveal="true">
           <p className="eyebrow muted-eyebrow">Built for better outcomes</p>
           <h2>Every good project deserves a good start.</h2>
         </div>
-        <div className="trust-note">
+        <div className="trust-note" data-reveal="true">
           <p>ServeHub brings service discovery and provider experiences into one clear, considered marketplace.</p>
           <Link className="text-link" href="#how-it-works">See how the platform works <ArrowRight size={16} /></Link>
         </div>

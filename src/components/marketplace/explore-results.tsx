@@ -19,14 +19,14 @@ export function ExploreResults({ query, categorySlug, sort }: ExploreResultsProp
 
   return (
     <>
-      <div className="results-heading">
+      <div className="results-heading" data-reveal="true">
         <div><strong>{results.length} example {results.length === 1 ? "service" : "services"}</strong>{query && <span> matching “{query}”</span>}</div>
         {(query || categorySlug || sort !== "recommended") && <Link href="/explore">Clear filters</Link>}
       </div>
       {results.length ? (
-        <div className="service-grid">
+        <div className="service-grid" data-reveal-stagger="true">
           {results.map(({ listing, category, provider }) => (
-            <Link className="service-card" href={`/services/${listing.id}`} key={listing.id}>
+            <Link className="service-card" data-reveal="true" href={`/services/${listing.id}`} key={listing.id}>
               <div className="service-image-wrap">
                 <Image src={listing.imageAsset} alt={category.imageAlt} fill sizes="(max-width: 620px) 100vw, (max-width: 900px) 48vw, 32vw" className="service-image" />
                 <span className="service-category-badge">{category.name}</span>
@@ -41,7 +41,7 @@ export function ExploreResults({ query, categorySlug, sort }: ExploreResultsProp
           ))}
         </div>
       ) : (
-        <div className="empty-results"><span className="empty-results-mark"><ArrowRight size={20} /></span><h2>No sample services match those filters.</h2><p>Try a shorter search or browse all current active demo listings.</p><Link className="text-link" href="/explore">Show all services <ArrowRight size={16} /></Link></div>
+        <div className="empty-results" data-reveal="true"><span className="empty-results-mark"><ArrowRight size={20} /></span><h2>No sample services match those filters.</h2><p>Try a shorter search or browse all current active demo listings.</p><Link className="text-link" href="/explore">Show all services <ArrowRight size={16} /></Link></div>
       )}
     </>
   );

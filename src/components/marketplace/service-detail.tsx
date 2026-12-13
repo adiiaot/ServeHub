@@ -23,11 +23,11 @@ export function ServiceDetail({ id }: { id: string }) {
       <Link className="back-link" href="/explore"><ArrowLeft size={15} /> Back to services</Link>
       <div className="detail-layout">
         <div className="detail-main">
-          <div className="detail-image-wrap">
+          <div className="detail-image-wrap" data-reveal="true">
             <Image src={listing.imageAsset} alt={category.imageAlt} fill sizes="(max-width: 800px) 100vw, 65vw" className="detail-image" preload />
             <span className="service-category-badge">{category.name}</span>
           </div>
-          <div className="detail-copy">
+          <div className="detail-copy" data-reveal="true">
             <p className="eyebrow muted-eyebrow">Synthetic example listing</p>
             <h1 className="page-title">{listing.title}</h1>
             <p className="detail-description">{listing.description}</p>
@@ -53,7 +53,7 @@ export function ServiceDetail({ id }: { id: string }) {
           </div>
         </div>
 
-        <aside className="price-panel" aria-label="Example service price">
+        <aside className="price-panel" aria-label="Example service price" data-reveal="true">
           <span className="eyebrow muted-eyebrow">Example price</span>
           <p className="detail-price">{formatMoney(listing.priceMinor, listing.currency)}<small> / {listing.pricingUnit}</small></p>
           <p>Final checkout totals depend on the administrator-configured service charge. Payments in this demonstration are simulated.</p>

@@ -11,12 +11,12 @@ export function ProviderShowcase() {
   const activeCategoryIds = new Set(dataset.categories.filter((category) => category.isActive).map((category) => category.id));
 
   return (
-    <div className="provider-grid">
+    <div className="provider-grid" data-reveal-stagger="true">
       {dataset.providers.filter((provider) => dataset.users.some((user) => user.id === provider.userId && user.isActive)).map((provider) => {
         const user = dataset.users.find((item) => item.id === provider.userId);
         const listingCount = dataset.listings.filter((listing) => listing.providerId === provider.id && listing.isActive && activeCategoryIds.has(listing.categoryId)).length;
         return (
-          <Link className="provider-card" href={`/providers/${provider.id}`} key={provider.id}>
+          <Link className="provider-card" data-reveal="true" href={`/providers/${provider.id}`} key={provider.id}>
             <div className="provider-card-top">
               <div className="provider-avatar-wrap">
                 {provider.avatarAsset ? (

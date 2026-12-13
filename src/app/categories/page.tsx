@@ -13,7 +13,7 @@ export default function CategoriesPage() {
     <main>
       <PublicHeader />
       <section className="explore-page shell" aria-labelledby="categories-title">
-        <div className="page-heading">
+        <div className="page-heading" data-reveal="true">
           <p className="eyebrow muted-eyebrow">Configurable service areas</p>
           <h1 className="page-title" id="categories-title">A starting point, not a limitation.</h1>
           <p className="page-description">These synthetic categories illustrate how a marketplace can adapt to different service industries.</p>

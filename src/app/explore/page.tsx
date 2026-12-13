@@ -26,7 +26,7 @@ export default async function ExplorePage({
     <main>
       <PublicHeader />
       <section className="explore-page shell" aria-labelledby="explore-title">
-        <div className="page-heading">
+        <div className="page-heading" data-reveal="true">
           <p className="eyebrow muted-eyebrow">The service marketplace</p>
           <h1 className="page-title" id="explore-title">Find the right service for the work ahead.</h1>
           <p className="page-description">Explore synthetic sample listings across configurable service areas. Demo records do not represent real providers or live availability.</p>

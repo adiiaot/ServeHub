@@ -28,11 +28,11 @@ export function DemoAccess() {
   }
 
   return (
-    <div className="demo-access">
+    <div className="demo-access" data-reveal-stagger="true">
       {roleOptions.map(({ role, label, description, icon: Icon, href }) => {
         const accounts = listDemoAccounts(seedDemoDataset, role);
         return (
-          <section className="demo-role-card" id={`${role}-demo`} key={role}>
+          <section className="demo-role-card" data-reveal="true" id={`${role}-demo`} key={role}>
             <div className="demo-role-icon"><Icon size={20} /></div>
             <div className="demo-role-copy">
               <h2>{label}</h2>

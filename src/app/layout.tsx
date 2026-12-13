@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ScrollAnimations } from "@/components/shared/scroll-animations";
 import { ScrollExperience } from "@/components/shared/scroll-experience";
+import { ScrollProgress } from "@/components/shared/scroll-progress";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -44,8 +46,8 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body><ScrollExperience>{children}</ScrollExperience></body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body><ScrollExperience><ScrollProgress /><ScrollAnimations />{children}</ScrollExperience></body>
     </html>
   );
 }

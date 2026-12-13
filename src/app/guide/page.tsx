@@ -77,7 +77,7 @@ export default function DemoGuidePage() {
       <PublicHeader />
 
       <section className="guide-page shell" aria-labelledby="guide-title">
-        <div className="guide-intro">
+        <div className="guide-intro" data-reveal="true">
           <p className="eyebrow muted-eyebrow"><Compass size={14} aria-hidden="true" /> Demo guide</p>
           <h1 className="page-title" id="guide-title">How to use this demo.</h1>
           <p className="page-description">
@@ -87,25 +87,25 @@ export default function DemoGuidePage() {
           </p>
         </div>
 
-        <div className="guide-facts">
-          <article className="guide-fact">
+        <div className="guide-facts" data-reveal-stagger="true">
+          <article className="guide-fact" data-reveal="true">
             <span className="guide-fact-icon"><Database size={18} aria-hidden="true" /></span>
             <strong>Everything is sample data</strong>
             <p>Accounts, listings, bookings, reviews, and payments are synthetic. Records are stored in this browser only.</p>
           </article>
-          <article className="guide-fact">
+          <article className="guide-fact" data-reveal="true">
             <span className="guide-fact-icon"><UsersRound size={18} aria-hidden="true" /></span>
             <strong>One browser, three roles</strong>
             <p>Use Exit demo role to move between Customer, Provider, and Administrator. Each role sees a different workspace.</p>
           </article>
-          <article className="guide-fact">
+          <article className="guide-fact" data-reveal="true">
             <span className="guide-fact-icon"><BookOpen size={18} aria-hidden="true" /></span>
             <strong>A tour opens with each role</strong>
             <p>The step-by-step tour highlights the next tool, explains the action, and can be minimized, skipped, or restarted.</p>
           </article>
         </div>
 
-        <div className="guide-signup-callout">
+        <div className="guide-signup-callout" data-reveal="true">
           <div>
             <strong>New here? Start with signup.</strong>
             <p>Create a simulated customer or provider account to see the signup form, Google and Apple sign-in, and a personalized next-steps checklist before exploring the route below.</p>
@@ -114,11 +114,11 @@ export default function DemoGuidePage() {
         </div>
 
         <section className="guide-section" aria-labelledby="route-title">
-          <h2 id="route-title">The recommended route</h2>
-          <p className="guide-section-lead">Follow the steps in order to see the complete customer-to-provider-to-admin journey. Every link opens the right screen.</p>
-          <ol className="guide-route">
+          <h2 id="route-title" data-reveal="true">The recommended route</h2>
+          <p className="guide-section-lead" data-reveal="true">Follow the steps in order to see the complete customer-to-provider-to-admin journey. Every link opens the right screen.</p>
+          <ol className="guide-route" data-reveal-stagger="true">
             {routeSteps.map((step, index) => (
-              <li key={step.title}>
+              <li data-reveal="true" key={step.title}>
                 <span className="guide-route-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <div className="guide-route-copy">
                   <span className={`guide-chip guide-chip-${step.role.toLowerCase()}`}>{step.role}</span>
@@ -132,11 +132,11 @@ export default function DemoGuidePage() {
         </section>
 
         <section className="guide-section" aria-labelledby="workspaces-title">
-          <h2 id="workspaces-title">Where everything lives</h2>
-          <p className="guide-section-lead">Each workspace has its own navigation. This is what you will find in each one.</p>
-          <div className="guide-workspaces">
+          <h2 id="workspaces-title" data-reveal="true">Where everything lives</h2>
+          <p className="guide-section-lead" data-reveal="true">Each workspace has its own navigation. This is what you will find in each one.</p>
+          <div className="guide-workspaces" data-reveal-stagger="true">
             {workspaces.map(({ role, description, icon: Icon, items, href }) => (
-              <article className="guide-workspace" key={role}>
+              <article className="guide-workspace" data-reveal="true" key={role}>
                 <span className="guide-workspace-icon"><Icon size={19} aria-hidden="true" /></span>
                 <h3>{role}</h3>
                 <p>{description}</p>
@@ -152,28 +152,28 @@ export default function DemoGuidePage() {
         </section>
 
         <section className="guide-section" aria-labelledby="tips-title">
-          <h2 id="tips-title">Good to know</h2>
-          <div className="guide-tips">
-            <div className="guide-tip">
+          <h2 id="tips-title" data-reveal="true">Good to know</h2>
+          <div className="guide-tips" data-reveal-stagger="true">
+            <div className="guide-tip" data-reveal="true">
               <span className="guide-tip-icon"><ShieldCheck size={17} aria-hidden="true" /></span>
               <div><strong>Nothing is charged or sent</strong><p>Checkout is a simulation with a success or failure choice. No payment provider, email, or notification service is connected.</p></div>
             </div>
-            <div className="guide-tip">
+            <div className="guide-tip" data-reveal="true">
               <span className="guide-tip-icon"><BookOpen size={17} aria-hidden="true" /></span>
               <div><strong>Lost the tour?</strong><p>After skipping the tour, open any workspace to find the Start role tour again button. Each role remembers its own progress.</p></div>
             </div>
-            <div className="guide-tip">
+            <div className="guide-tip" data-reveal="true">
               <span className="guide-tip-icon"><CircleDollarSign size={17} aria-hidden="true" /></span>
               <div><strong>Keep the same browser</strong><p>All demo records live in local storage for this browser profile. A different browser or a cleared cache starts from the original sample data.</p></div>
             </div>
           </div>
-          <div className="guide-startover">
+          <div className="guide-startover" data-reveal="true">
             <div><strong>Want a clean slate?</strong><p>Restore the original sample records before another walkthrough.</p></div>
             <DemoResetButton />
           </div>
         </section>
 
-        <div className="guide-cta">
+        <div className="guide-cta" data-reveal="true">
           <Link className="primary-action guide-cta-primary" href="/demo">Choose a role and start <ArrowRight size={15} /></Link>
           <Link className="quiet-action" href="/explore">Browse the marketplace first</Link>
         </div>

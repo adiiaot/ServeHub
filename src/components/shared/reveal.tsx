@@ -1,7 +1,4 @@
-"use client";
-
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import type { CSSProperties, ReactNode } from "react";
 
 type RevealProps = Readonly<{
   children: ReactNode;
@@ -10,22 +7,18 @@ type RevealProps = Readonly<{
 }>;
 
 /**
- * Content is rendered visible in the server output so a slow connection never
- * shows a blank page while the client bundle hydrates. The viewport reveal is
- * applied as a progressive enhancement once the component is interactive.
+ * Marks a block for the client-side scroll reveal. Content stays visible in the
+ * server output; the animation is added only after hydration, so a slow bundle
+ * never leaves the page blank.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
+  const style = delay > 0
+    ? ({ "--reveal-delay": `${Math.round(delay * 1000)}ms` } as CSSProperties)
+    : undefined;
 
   return (
-    <motion.div
-      className={className}
-      initial={false}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.62, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className={className} data-reveal="true" style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }

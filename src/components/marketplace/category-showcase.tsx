@@ -18,9 +18,9 @@ export function CategoryShowcase() {
   if (!categories.length) return <p className="empty-activity">No service categories are active in this browser demo.</p>;
 
   return (
-    <div className="category-list">
+    <div className="category-list" data-reveal-stagger="true">
       {categories.map((category, index) => (
-        <Link className="category-item" href={`/explore?category=${category.slug}`} key={category.id}>
+        <Link className="category-item" data-reveal="true" href={`/explore?category=${category.slug}`} key={category.id}>
           <Image src={category.imageAsset} alt={category.imageAlt} fill sizes="(max-width: 620px) 48vw, (max-width: 900px) 46vw, 32vw" className="category-photo" />
           <span className="category-shade" aria-hidden="true" />
           <span className="category-label">{category.name}</span>
@@ -51,9 +51,9 @@ export function CategoryDirectory() {
   const categories = useMemo(() => activeCategories(dataset.categories), [dataset.categories]);
 
   return (
-    <div className="category-directory">
+    <div className="category-directory" data-reveal-stagger="true">
       {categories.length ? categories.map((category) => (
-        <Link className="directory-card" href={`/explore?category=${category.slug}`} key={category.id}>
+        <Link className="directory-card" data-reveal="true" href={`/explore?category=${category.slug}`} key={category.id}>
           <div className="directory-image-wrap"><Image src={category.imageAsset} alt={category.imageAlt} fill sizes="(max-width: 620px) 100vw, 50vw" className="directory-image" /></div>
           <div className="directory-card-copy"><span>{category.name}</span><p>{category.description}</p><ArrowUpRight size={17} aria-hidden="true" /></div>
         </Link>
